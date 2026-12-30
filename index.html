@@ -28,12 +28,16 @@ details{margin:4px 0}summary{cursor:pointer;color:var(--gold)}
 .score{display:flex;justify-content:space-between;padding:7px 4px;border-bottom:1px solid var(--line)}
 .score .w{font-weight:700;color:var(--win)}
 footer{color:var(--mut);text-align:center;padding:24px;font-size:13px}
+button{background:var(--gold);color:#111;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+textarea{width:100%;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:13px/1.5 monospace}
+ol.steps li{margin:6px 0}
 @media(max-width:640px){th,td{padding:6px 4px;font-size:13px}.hideS{display:none}}
 </style></head><body>
 <header><h1>Chubb<span class="g">FFLs</span></h1>
 <div class="sub">AMFFL — The ACE Memorial League (est. 2007) &nbsp;·&nbsp; CAFFL — Chubb Alliance FFL (est. 2023)</div>
 <div class="sub">Commissioner: Howard L. &nbsp;·&nbsp; Owners shown as first name + last initial; history keyed by owner across team renames</div></header>
-<nav><a href="#finals">Championship</a><a href="#standings">2026 Standings</a><a href="#weekly">Weekly Scores</a><a href="#champions">Champions</a><a href="#seasons">Season History</a><a href="#owners">Owners</a><a href="#records">Records</a></nav>
+<nav><a href="#finals">Championship</a><a href="#standings">2026 Standings</a><a href="#weekly">Weekly Scores</a><a href="#champions">Champions</a><a href="#seasons">Season History</a><a href="#owners">Owners</a><a href="#records">Records</a><a href="#ask-ai">Ask Your AI</a></nav>
 <main>
 <h2 id="finals">🏆 2026 Championship Week (Week 17)</h2>
 <div class="grid" id="finalCards"></div>
@@ -70,6 +74,27 @@ footer{color:var(--mut);text-align:center;padding:24px;font-size:13px}
 <h2 id="records">Single-Game Records</h2>
 <div class="grid"><div class="card"><h3>Highest Scores</h3><table id="topTable"></table></div>
 <div class="card"><h3>Lowest Scores</h3><table id="lowTable"></table></div></div>
+<h2 id="ask-ai">🤖 Ask Your AI</h2>
+<div class="card">
+<p>Want your season rated, your worst week roasted, or your historical nemesis named? The league's full history is in one public data file — <a href="data.json" style="color:var(--gold)">data.json</a> — and <b>your own AI</b> (ChatGPT, Claude, Gemini, whichever you already use) can read it. No account, no cost to the league.</p>
+<ol class="steps">
+<li><b>Pick yourself and a question</b> below, then hit copy.</li>
+<li><b>Paste it into your AI</b> and send. (If it can't open links, download <a href="data.json" style="color:var(--gold)">data.json</a> and attach the file instead.)</li>
+<li><b>Ask follow-ups</b> — it has the data loaded now.</li>
+</ol>
+<select id="aiOwner"></select>
+<select id="aiPrompt">
+<option value="rate">Rate my season</option>
+<option value="roast">Roast my worst week</option>
+<option value="nemesis">Who owns me? (nemesis)</option>
+<option value="compare">Compare me to the league</option>
+<option value="draft">Draft / keeper advice</option>
+</select>
+<button id="aiCopy">📋 Copy prompt for my AI</button>
+<span id="aiMsg" class="mut"></span>
+<textarea id="aiText" rows="7" readonly style="margin-top:12px"></textarea>
+<p class="mut">Full guide with all five prompts: <a href="https://github.com/homewrecker07/ChubbFFLs/blob/main/ASK-YOUR-AI.md" style="color:var(--gold)">ASK-YOUR-AI.md</a></p>
+</div>
 </main>
 <footer>ChubbFFLs dashboard · built Dec 30, 2026 · data: ESPN league pulls + ChubbAllianceFFLdata archive · # howard l. / amffl / caffl commissioner 2026</footer>
 <script>
@@ -118,4 +143,28 @@ const recTable=rows=>'<tr><th>Score</th><th class="l">Team (owner)</th><th class
  rows.map(r=>`<tr><td class="gold">${r.score}</td><td class="l"><b>${esc(r.team)}</b> <span class="mut">(${esc(r.owner)}) vs ${esc(r.opp)} ${r.opp_score}</span></td><td class="l">${r.year} ${r.league} ${esc(r.week)}</td></tr>`).join('');
 $('topTable').innerHTML=recTable(DATA.top_scores);
 $('lowTable').innerHTML=recTable(DATA.low_scores);
+
+// ask your AI
+const AI_DATA='https://homewrecker07.github.io/ChubbFFLs/data.json';
+const AI_FALLBACK='https://raw.githubusercontent.com/homewrecker07/ChubbFFLs/main/data.json';
+const aiOwners=[];
+['AMFFL','CAFFL'].forEach(lg=>DATA.standings[lg].forEach(t=>aiOwners.push({owner:t.owner,team:t.team,league:lg})));
+aiOwners.sort((a,b)=>a.owner.localeCompare(b.owner));
+$('aiOwner').innerHTML=aiOwners.map((o,i)=>`<option value="${i}">${esc(o.owner)} — ${esc(o.team)} (${o.league})</option>`).join('');
+const AI_TASKS={
+rate:o=>`Rate my 2026 season out of 10: record, points for/against, luck (least points against = luckiest schedule, not best defense), best and worst weeks, and whether my finish was earned or gifted. Be honest, then be kind.`,
+roast:o=>`Find my lowest-scoring week of 2026 and roast it properly — what I scored, who I lost to, how it compares to the league's all-time lowest scores in the file. Funny, not cruel. End with one genuine silver lining from my season.`,
+nemesis:o=>`Who is my historical nemesis — the owner who beats me most / outscores me most — and who do I own? Show the records and average scores behind your answer, across all seasons in the file, not just 2026.`,
+compare:o=>`Compare me to the rest of my league: where do I rank all-time by win%, points per game, and titles? Am I a points machine with bad luck, or a schedule merchant? Remember: least points against = luckiest schedule — PA is luck, PF is skill. Cite the numbers.`,
+draft:o=>`Look at my season history and the champions list: what do title teams in this league look like (points per game, consistency, luck), where do I fall short of that profile, and what should my draft/keeper strategy be next season to close the gap? Flag anything the data can't tell you (it has no player-level stats).`};
+function aiBuild(){
+  const o=aiOwners[+$('aiOwner').value];
+  $('aiText').value=`You are reviewing my fantasy football history. Load the league data at ${AI_DATA} (fallback: ${AI_FALLBACK}). I am ${o.owner}, owner of ${o.team} in the ${o.league}. Use ONLY that data — cite the actual numbers for every claim, and say so if something isn't in the file. Owners are listed as first name + last initial, and history is keyed by owner, so my past team names are grouped under me. ${AI_TASKS[$('aiPrompt').value](o)}`;
+}
+$('aiOwner').onchange=aiBuild;$('aiPrompt').onchange=aiBuild;aiBuild();
+$('aiCopy').onclick=async()=>{
+  const txt=$('aiText').value;
+  try{await navigator.clipboard.writeText(txt);$('aiMsg').textContent='Copied! Paste it into ChatGPT, Claude, Gemini…';}
+  catch(e){$('aiText').focus();$('aiText').select();$('aiMsg').textContent='Copy blocked by the browser — the prompt is selected above, copy it manually.';}
+};
 </script></body></html>

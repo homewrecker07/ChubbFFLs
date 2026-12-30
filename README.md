@@ -15,6 +15,9 @@ Live site: https://homewrecker07.github.io/ChubbFFLs/
   regular-season standings, weekly scores explorer, champions list, season
   history (final placements 2014–2025), all-time owners, single-game records.
 - `data.json` — the same dataset the page renders from.
+- `ASK-YOUR-AI.md` — simple guide for owners to analyze their history with
+  their own AI (ChatGPT/Claude/Gemini), with copy-paste prompts and a data
+  dictionary. The dashboard's "Ask Your AI" section builds the prompt for them.
 
 ## Display / privacy conventions
 
