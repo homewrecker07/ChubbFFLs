@@ -1,2 +1,53 @@
-# ChubbFFLs
-Chubb A&amp;H Fantasy Football leagues
+# ChubbFFLs — AMFFL & CAFFL Dashboard
+
+League dashboard for Howard L.'s two ESPN keeper leagues, modeled on the
+[BromigoFFL dashboard](https://homewrecker07.github.io/BromigoFFL/):
+
+- **AMFFL** — The ACE Memorial League (est. 2007), 12 teams, divisions ACE Wild / ACE High / ACE Ventura
+- **CAFFL** — Chubb Alliance FFL (est. 2023), 12 teams, divisions CA East / CA South / CA North
+
+Live site: https://homewrecker07.github.io/ChubbFFLs/
+
+## What's here
+
+- `index.html` — self-contained dashboard (data embedded, no external requests):
+  2026 championship matchup + road to the final, chalice tracker, 2026 final
+  regular-season standings, weekly scores explorer, champions list, season
+  history (final placements 2014–2025), all-time owners, single-game records.
+- `data.json` — the same dataset the page renders from.
+
+## Display / privacy conventions
+
+- Owners are shown as **first name + last initial** (e.g. "Jeff B.", "Anthony S."
+  vs "Anthony P.") everywhere on the public site. Team names stay full — except
+  historical teams that were literally named after their owner, which get the
+  same initial treatment.
+- History is **keyed by owner, not team name**: owners who renamed their team
+  over the years are one entry, with their team name listed per season.
+- No email addresses, dues/payment info, or other personal data is published.
+
+## Data sources & notes
+
+- 2026 standings recomputed from weekly matchup scores (ESPN league pulls,
+  Weeks 1–14); playoff results Weeks 15–16 verified Dec 23/29, 2026.
+  Week 17 championship was still to be played when this was built (Dec 30, 2026):
+  AMFFL Walker, Kansas City Ranger vs Old City Football Team;
+  CAFFL Underwriters Anonymous vs Maye Day.
+- Head-to-head archive 2007–2026 (AMFFL) / 2023–2026 (CAFFL) and final
+  placements 2014–2025 from the ChubbAllianceFFLdata spreadsheet.
+  Known source quirks handled in the build: pre-2019 H2H rows store the score
+  pair un-oriented (winner identified by the Result column); the sheet's 2022
+  standings block duplicates 2021, so the 2022 champion is corrected to
+  Old City Football Team (Bryce O., back-to-back 2022–2023).
+- Points-against rule: least PA = luckiest schedule, not "best defense."
+  PA is luck, PF is skill. Luck index = actual wins − all-play expected wins.
+- Chalice rule: one traveling trophy per division; the holder defends it in
+  their weekly matchup and surrenders it on a loss.
+
+## Updating
+
+After the Week 17 championship: append Weeks 15–17 results to the archive,
+add the 2026 champions, regenerate `data.json`/`index.html` from the source
+data, and push. The local build script lives with the commissioner's fantasy
+working files (it contains full owner names, so it is deliberately not in
+this public repo).
