@@ -19,6 +19,14 @@ Live site: https://homewrecker07.github.io/ChubbFFLs/
   closest games + biggest blowouts ever), and **Drafts** (draft recaps by
   year + league 2013–2026, owner NFL-team preferences, average round of
   first pick by position excluding keepers).
+- **Active-owner toggle** (v3, Dec 31 2026): sticky Owners control —
+  *Active only (2026)* (default; active = owner in the 2026 season per
+  league, Combined = either league) or *All owners* (inactive owners sorted
+  to the bottom, dimmed, badged). Applies to all-time owners, single-game
+  records, rivalries/nemesis/closest/blowouts (a pair counts active only if
+  both owners are active in the selected league view), and the draft owner
+  tables. Champions, season history, and draft recaps are historical records
+  and stay unfiltered. Choice persists in localStorage.
 - `data.json` — the same dataset the page renders from.
 - `ASK-YOUR-AI.md` — simple guide for owners to analyze their history with
   their own AI (ChatGPT/Claude/Gemini), with copy-paste prompts and a data
