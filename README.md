@@ -13,7 +13,12 @@ Live site: https://homewrecker07.github.io/ChubbFFLs/
 - `index.html` — self-contained dashboard (data embedded, no external requests):
   2026 championship matchup + road to the final, chalice tracker, 2026 final
   regular-season standings, weekly scores explorer, champions list, season
-  history (final placements 2014–2025), all-time owners, single-game records.
+  history (final placements 2014–2025), all-time owners, single-game records,
+  **Rivalries** (v2, Dec 31 2026: most-played / closest / most-lopsided
+  owner-vs-owner with AMFFL / CAFFL / Combined toggle, nemesis board,
+  closest games + biggest blowouts ever), and **Drafts** (draft recaps by
+  year + league 2013–2026, owner NFL-team preferences, average round of
+  first pick by position excluding keepers).
 - `data.json` — the same dataset the page renders from.
 - `ASK-YOUR-AI.md` — simple guide for owners to analyze their history with
   their own AI (ChatGPT/Claude/Gemini), with copy-paste prompts and a data
@@ -36,6 +41,9 @@ Live site: https://homewrecker07.github.io/ChubbFFLs/
   Week 17 championship was still to be played when this was built (Dec 30, 2026):
   AMFFL Walker, Kansas City Ranger vs Old City Football Team;
   CAFFL Underwriters Anonymous vs Maye Day.
+- Draft archive 2013–2026 from the Draft Recap tab (2013: 150 picks;
+  2014–2022: 180/yr AMFFL; 2023+: 360/yr, both leagues, keepers flagged).
+  2007–2012 drafts are not in the archive and are not shown.
 - Head-to-head archive 2007–2026 (AMFFL) / 2023–2026 (CAFFL) and final
   placements 2014–2025 from the ChubbAllianceFFLdata spreadsheet.
   Known source quirks handled in the build: pre-2019 H2H rows store the score

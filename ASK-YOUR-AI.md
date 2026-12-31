@@ -115,3 +115,12 @@ AMFFL est. 2007 (ACE Wild / ACE High / ACE Ventura); CAFFL est. 2023
 
 No emails, dues, or personal data are in the file — owners are first name +
 last initial only.
+
+
+## New in v2 (Dec 31, 2026)
+
+`data.json` now also carries `rivalries` (AMFFL/CAFFL/Combined most-played,
+closest, most-lopsided), `nemesis`, `closest_games`, `blowouts`, `drafts`
+(2013–2026 picks with keeper flags), `nfl_prefs`, and `first_pick`
+(average round of first non-keeper by position). Ask your AI who owns you,
+which NFL team you can't stop drafting, or how early you reach for a QB.
