@@ -3455,18 +3455,18 @@
    "teams": [
     "Baba Booeys",
     "Cautious Investors",
-    "Luke DeSimone"
+    "Luke D."
    ],
    "history": [
     {
      "year": 2017,
      "league": "AMFFL",
-     "team": "Luke DeSimone"
+     "team": "Luke D."
     },
     {
      "year": 2018,
      "league": "AMFFL",
-     "team": "Luke DeSimone"
+     "team": "Luke D."
     },
     {
      "year": 2019,
@@ -5995,7 +5995,7 @@
    "year": "2018",
    "league": "AMFFL",
    "week": "NFL Week 10",
-   "opp": "Luke DeSimone",
+   "opp": "Luke D.",
    "opp_score": 121.0
   },
   {
@@ -6031,7 +6031,7 @@
   {
    "score": 174.5,
    "owner": "Luke D.",
-   "team": "Luke DeSimone",
+   "team": "Luke D.",
    "year": "2018",
    "league": "AMFFL",
    "week": "NFL Week 11",
@@ -6381,7 +6381,7 @@
   {
    "score": 164.5,
    "owner": "Luke D.",
-   "team": "Luke DeSimone",
+   "team": "Luke D.",
    "year": "2018",
    "league": "AMFFL",
    "week": "NFL Week 12",
@@ -6857,7 +6857,7 @@
    "year": "2017",
    "league": "AMFFL",
    "week": "NFL Week 12",
-   "opp": "Luke DeSimone",
+   "opp": "Luke D.",
    "opp_score": 148.5
   },
   {
@@ -15054,7 +15054,7 @@
    "team_a": "Nitin S.",
    "score_a": 48.5,
    "b": "Luke D.",
-   "team_b": "Luke DeSimone",
+   "team_b": "Luke D.",
    "score_b": 148.5,
    "margin": 100.0
   },
@@ -15807,7 +15807,7 @@
    "league": "AMFFL",
    "week": "NFL Week 7",
    "a": "Luke D.",
-   "team_a": "Luke DeSimone",
+   "team_a": "Luke D.",
    "score_a": 142.0,
    "b": "Hunter M.",
    "team_b": "Hunter M.",
